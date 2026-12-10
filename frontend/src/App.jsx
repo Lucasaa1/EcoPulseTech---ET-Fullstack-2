@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Routes, Route, useLocation } from 'react-router-dom';
+import Container from 'react-bootstrap/Container';
 import Header from './components/Header.jsx';
 import Navbar from './components/Navbar.jsx';
 import Footer from './components/Footer.jsx';
@@ -20,7 +21,7 @@ export default function App() {
   return <>
     <Header subtitulo={subtitulos[pathname] || subtitulos['/']} />
     <Navbar cantidadCarrito={contarProductos(carrito)} />
-    <main className="container ecopulse-main">
+    <Container as="main" className="ecopulse-main">
       <Routes>
         <Route path="/" element={<Inicio productos={productos} onAgregar={agregar} />} />
         <Route path="/productos" element={<Productos productos={productos} onAgregar={agregar} />} />
@@ -28,7 +29,7 @@ export default function App() {
         <Route path="/carrito" element={<Carrito carrito={carrito} productos={productos} onActualizar={actualizar} onVaciar={vaciar} />} />
         <Route path="*" element={<Inicio productos={productos} onAgregar={agregar} />} />
       </Routes>
-    </main>
+    </Container>
     <Footer />
   </>;
 }

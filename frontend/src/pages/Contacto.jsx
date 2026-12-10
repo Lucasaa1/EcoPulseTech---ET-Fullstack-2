@@ -1,4 +1,6 @@
 import { useState } from 'react';
+import Button from 'react-bootstrap/Button';
+import Form from 'react-bootstrap/Form';
 import { validarContacto } from '../utils/tienda.js';
 const inicial = { nombre: '', email: '', motivo: '', mensaje: '' };
 export default function Contacto() {
@@ -24,25 +26,41 @@ export default function Contacto() {
     } else setExito('');
   }
   return <section><h2>Formulario de contacto</h2><p>Completa los siguientes datos y responderemos tu mensaje.</p>
-    <form id="formContacto" onSubmit={enviar} noValidate>
-      <div><label htmlFor="nombre">Nombre completo:</label>
-        <input id="nombre" name="nombre" maxLength="100" placeholder="Ej: Juan Pérez" value={datos.nombre} onChange={e => cambiar('nombre', e.target.value)} />
-        <span id="errorNombre" className="error">{errores.nombre}</span></div>
-      <div><label htmlFor="email">Correo electrónico:</label>
-        <input type="email" id="email" name="email" maxLength="100" placeholder="Ej: nombre@duoc.cl" value={datos.email} onChange={e => cambiar('email', e.target.value)} />
-        <span id="errorEmail" className="error">{errores.email}</span>
-        <small>Dominios permitidos: @duoc.cl, @profesor.duoc.cl y @gmail.com</small></div>
-      <div><label htmlFor="motivo">Motivo de contacto:</label>
-        <select id="motivo" name="motivo" value={datos.motivo} onChange={e => cambiar('motivo', e.target.value)}>
+    <Form id="formContacto" onSubmit={enviar} noValidate>
+      <Form.Group controlId="nombre">
+        <Form.Label>Nombre completo:</Form.Label>
+        <Form.Control name="nombre" maxLength="100" placeholder="Ej: Juan Pérez" value={datos.nombre}
+          isInvalid={Boolean(errores.nombre)} aria-invalid={Boolean(errores.nombre)}
+          aria-describedby="errorNombre" onChange={e => cambiar('nombre', e.target.value)} />
+        <Form.Control.Feedback type="invalid" as="span" id="errorNombre" className="error">{errores.nombre}</Form.Control.Feedback>
+      </Form.Group>
+      <Form.Group controlId="email">
+        <Form.Label>Correo electrónico:</Form.Label>
+        <Form.Control type="email" name="email" maxLength="100" placeholder="Ej: nombre@duoc.cl" value={datos.email}
+          isInvalid={Boolean(errores.email)} aria-invalid={Boolean(errores.email)}
+          aria-describedby="errorEmail dominiosPermitidos" onChange={e => cambiar('email', e.target.value)} />
+        <Form.Control.Feedback type="invalid" as="span" id="errorEmail" className="error">{errores.email}</Form.Control.Feedback>
+        <Form.Text id="dominiosPermitidos">Dominios permitidos: @duoc.cl, @profesor.duoc.cl y @gmail.com</Form.Text>
+      </Form.Group>
+      <Form.Group controlId="motivo">
+        <Form.Label>Motivo de contacto:</Form.Label>
+        <Form.Select name="motivo" value={datos.motivo} isInvalid={Boolean(errores.motivo)}
+          aria-invalid={Boolean(errores.motivo)} aria-describedby="errorMotivo" onChange={e => cambiar('motivo', e.target.value)}>
           <option value="">Seleccione una opción</option><option value="consulta">Consulta general</option>
           <option value="producto">Consulta por un producto</option><option value="pedido">Problema con un pedido</option>
-        </select><span id="errorMotivo" className="error">{errores.motivo}</span></div>
-      <div><label htmlFor="mensaje">Comentario o mensaje:</label>
-        <textarea id="mensaje" name="mensaje" maxLength="500" rows="6" placeholder="Escriba aquí su mensaje" value={datos.mensaje} onChange={e => cambiar('mensaje', e.target.value)} />
-        <span id="errorMensaje" className="error">{errores.mensaje}</span>
-        <small><span id="contadorMensaje">{datos.mensaje.length}</span>/500 caracteres</small></div>
-      <button type="submit">Enviar mensaje</button>
+        </Form.Select>
+        <Form.Control.Feedback type="invalid" as="span" id="errorMotivo" className="error">{errores.motivo}</Form.Control.Feedback>
+      </Form.Group>
+      <Form.Group controlId="mensaje">
+        <Form.Label>Comentario o mensaje:</Form.Label>
+        <Form.Control as="textarea" name="mensaje" maxLength="500" rows="6" placeholder="Escriba aquí su mensaje"
+          value={datos.mensaje} isInvalid={Boolean(errores.mensaje)} aria-invalid={Boolean(errores.mensaje)}
+          aria-describedby="errorMensaje limiteMensaje" onChange={e => cambiar('mensaje', e.target.value)} />
+        <Form.Control.Feedback type="invalid" as="span" id="errorMensaje" className="error">{errores.mensaje}</Form.Control.Feedback>
+        <Form.Text id="limiteMensaje"><span id="contadorMensaje">{datos.mensaje.length}</span>/500 caracteres</Form.Text>
+      </Form.Group>
+      <Button type="submit" variant="ecopulse">Enviar mensaje</Button>
       <p id="mensajeExito" className="mensaje-exito" role="status">{exito}</p>
-    </form>
+    </Form>
   </section>;
 }
