@@ -45,7 +45,7 @@ nav.navegacion li a {
 }
 
 nav.navegacion li a:hover,
-nav.navegacion li a.activo {
+nav.navegacion li a.active {
     background-color: #27ae60;
 }
 
@@ -70,15 +70,6 @@ main.ecopulse-main section {
     max-height: 280px;
     object-fit: cover;
     border-radius: 8px;
-}
-
-.boton {
-    display: inline-block;
-    background-color: #27ae60;
-    color: white;
-    text-decoration: none;
-    padding: 0.7rem 1.5rem;
-    border-radius: 4px;
 }
 
 /* Productos */
@@ -122,14 +113,25 @@ form label {
     font-weight: bold;
 }
 
-form input,
-form select,
-form textarea {
-    width: 100%;
+#formContacto .form-control,
+#formContacto .form-select {
     padding: 0.6rem;
-    border: 1px solid #ccc;
     border-radius: 4px;
     font-family: Arial, sans-serif;
+}
+
+#formContacto .form-control:not(.is-invalid),
+#formContacto .form-select:not(.is-invalid) {
+    border-color: #ccc;
+}
+
+#formContacto .form-select,
+#formContacto .form-control.is-invalid {
+    padding-right: 2.25rem;
+}
+
+#formContacto .form-select.is-invalid {
+    padding-right: 4.125rem;
 }
 
 form textarea {
@@ -156,26 +158,26 @@ form small {
 }
 
 /* Botones */
-button {
-    background-color: #27ae60;
-    color: #ffffff;
-    border: none;
-    padding: 0.7rem 1.5rem;
-    border-radius: 4px;
-    cursor: pointer;
+.btn-ecopulse {
+    --bs-btn-color: #fff;
+    --bs-btn-bg: #27ae60;
+    --bs-btn-hover-color: #fff;
+    --bs-btn-hover-bg: #219150;
+    --bs-btn-active-color: #fff;
+    --bs-btn-active-bg: #219150;
+    --bs-btn-focus-shadow-rgb: 39, 174, 96;
+    --bs-btn-border-width: 0;
+    --bs-btn-border-radius: 4px;
+    --bs-btn-padding-x: 1.5rem;
+    --bs-btn-padding-y: 0.7rem;
 }
 
-button:hover,
-.boton:hover {
-    background-color: #219150;
-}
-
+.btn-ecopulse.boton-quitar,
 #vaciarCarrito {
-    background-color: #c0392b;
-}
-
-#vaciarCarrito:hover {
-    background-color: #a93226;
+    --bs-btn-bg: #c0392b;
+    --bs-btn-hover-bg: #a93226;
+    --bs-btn-active-bg: #a93226;
+    --bs-btn-focus-shadow-rgb: 192, 57, 43;
 }
 
 /* Video */
@@ -243,7 +245,7 @@ main.ecopulse-main .contenedor-productos { gap: 0; margin-top: 1.5rem !important
 .detalle-carrito { flex: 1; min-width: 0; }
 .detalle-carrito p { margin-bottom: .5rem !important; }
 .detalle-carrito input { width: 65px; padding: .35rem; border: 1px solid #ccc; border-radius: 4px; }
-.detalle-carrito .boton-quitar { margin-left: 1rem; padding: .4rem .65rem; background: #c0392b; }
+.detalle-carrito .boton-quitar { margin-left: 1rem; padding: .4rem .65rem; }
 .subtotal-carrito { white-space: nowrap; }
 .totales-carrito { border-top: 1px solid #ddd; margin-top: 1.25rem; padding-top: 1rem; text-align: right; }
 @media (max-width: 700px) { .fila-carrito { flex-wrap: wrap; } .subtotal-carrito { margin-left: auto; } .fila-carrito img { width: 85px; height: 85px; } }
