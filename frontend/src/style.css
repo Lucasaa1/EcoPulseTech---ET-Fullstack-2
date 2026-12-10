@@ -37,15 +37,15 @@ nav.navegacion ul {
     flex-wrap: wrap;
 }
 
-nav.navegacion li a {
+nav.navegacion li .nav-link {
     color: #ffffff;
     text-decoration: none;
     padding: 1rem;
     display: block;
 }
 
-nav.navegacion li a:hover,
-nav.navegacion li a.active {
+nav.navegacion li .nav-link:hover,
+nav.navegacion li .nav-link.active {
     background-color: #27ae60;
 }
 
@@ -103,7 +103,7 @@ main.ecopulse-main section {
 }
 
 /* Formulario */
-form div {
+#formContacto fieldset > div {
     margin-bottom: 1rem;
 }
 
@@ -203,7 +203,7 @@ footer p {
 
 /* Diseño para pantallas pequeñas */
 @media (max-width: 700px) {
-    nav.navegacion li a {
+    nav.navegacion li .nav-link {
         padding: 0.8rem;
     }
 }
@@ -263,7 +263,7 @@ main.ecopulse-main .tarjeta-producto h3 {
     color: #0A2540;
     margin: 0.65rem 0 0.5rem;
     min-height: 2.6em;
-    overflow-wrap: normal;
+    overflow-wrap: anywhere;
     word-break: normal;
 }
 main.ecopulse-main .tarjeta-producto > p:not(.precio) {
@@ -272,6 +272,7 @@ main.ecopulse-main .tarjeta-producto > p:not(.precio) {
     color: #4b5563;
     margin: 0 0 1rem;
     min-height: 4.5em;
+    overflow-wrap: anywhere;
 }
 main.ecopulse-main .tarjeta-producto .precio {
     font-size: 1rem;
@@ -296,3 +297,4 @@ html, body, #root { min-height: 100%; }
 #root { min-height: 100vh; display: flex; flex-direction: column; }
 main.ecopulse-main { flex: 1 0 auto; }
 footer { flex-shrink: 0; }
+.detalle-carrito { overflow-wrap: anywhere; }

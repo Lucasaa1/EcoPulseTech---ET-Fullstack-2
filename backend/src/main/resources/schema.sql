@@ -16,3 +16,11 @@ CREATE TABLE IF NOT EXISTS usuarios (
     password_hash VARCHAR(60) NOT NULL,
     rol VARCHAR(16) NOT NULL CHECK (rol IN ('ADMIN', 'CLIENTE'))
 );
+
+CREATE TABLE IF NOT EXISTS mensajes_contacto (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    nombre VARCHAR(100) NOT NULL,
+    email VARCHAR(100) NOT NULL,
+    motivo VARCHAR(16) NOT NULL CHECK (motivo IN ('consulta', 'producto', 'pedido')),
+    mensaje VARCHAR(500) NOT NULL
+);

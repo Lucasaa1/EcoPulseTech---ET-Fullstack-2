@@ -43,7 +43,7 @@ public class ManejadorRest {
         Map<String, String> errores = new LinkedHashMap<>();
         erroresDeCampos.forEach(error -> errores.putIfAbsent(error.getField(), error.getDefaultMessage()));
         ProblemDetail problema = ProblemDetail.forStatusAndDetail(
-                HttpStatus.BAD_REQUEST, "Revisa los datos del producto.");
+                HttpStatus.BAD_REQUEST, "Revisa los datos del formulario.");
         problema.setProperty("errores", errores);
         return problema;
     }
@@ -51,7 +51,7 @@ public class ManejadorRest {
     @ExceptionHandler(HttpMessageNotReadableException.class)
     public ProblemDetail cuerpoInvalido() {
         return ProblemDetail.forStatusAndDetail(HttpStatus.BAD_REQUEST,
-                "Envía un objeto JSON válido con un precio entero.");
+                "Envía un objeto JSON válido con los tipos de datos esperados.");
     }
 
     @ExceptionHandler(MethodArgumentTypeMismatchException.class)
