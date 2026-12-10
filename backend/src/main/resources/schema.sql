@@ -1,0 +1,11 @@
+CREATE TABLE IF NOT EXISTS productos (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    nombre VARCHAR(120) NOT NULL,
+    precio INTEGER NOT NULL CHECK (precio > 0),
+    imagen VARCHAR(500) NOT NULL,
+    descripcion VARCHAR(1000) NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS inicializaciones (
+    clave TEXT NOT NULL PRIMARY KEY
+);
