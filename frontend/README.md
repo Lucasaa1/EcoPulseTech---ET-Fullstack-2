@@ -1,10 +1,11 @@
 # EcoPulse Tech — Evaluación Sumativa N.º 2
 
-Aplicación frontend con React 18, React Router y Bootstrap. Mantiene las páginas de Inicio, Productos y Contacto de la EV1, y agrega un carrito local. No requiere backend.
+Aplicación con React 18, React Router, React-Bootstrap y Axios. Conserva las vistas originales y el carrito local. La API de EcoPulse Tech V3 proporciona el catálogo, el envío de contacto y la administración de productos.
 
 ## Requisitos
 
 - Node.js y npm.
+- Backend V3 iniciado según `backend/README.md`.
 - Google Chrome para las pruebas de Karma/Jasmine.
 
 ## Ejecutar
@@ -12,17 +13,19 @@ Aplicación frontend con React 18, React Router y Bootstrap. Mantiene las págin
 Abre la carpeta donde está `package.json` y ejecuta:
 
 ```cmd
-npm install
+npm ci
 npm start
 ```
 
-Abre http://localhost:3000/.
+Abre http://localhost:3000/. Webpack redirige `/api` al backend local en el puerto 8080. Puedes indicar otro destino con la variable `ECOPULSE_API_TARGET`.
 
 Para generar la compilación de producción:
 
 ```cmd
 npm run build
 ```
+
+Sirve los archivos de `dist/` con redirección de las rutas de la aplicación a `index.html` y dirige `/api/*` a Spring Boot en el mismo origen.
 
 ## Pruebas
 
@@ -46,7 +49,8 @@ npm run test:jest
 - `src/App.jsx`: rutas, estado compartido del carrito y persistencia con `useEffect`.
 - `src/components/`: componentes reutilizables de interfaz.
 - `src/pages/`: Inicio, Productos, Contacto y Carrito.
-- `src/data/productos.js`: catálogo, precios e imágenes originales.
+- `src/api/`: cliente Axios, sesión, productos y contacto.
+- `src/data/productos.js`: catálogo original utilizado por las pruebas.
 - `src/utils/carrito.js`: cálculos y almacenamiento del carrito.
 - `src/utils/tienda.js`: formato de precios y validación del formulario.
 - `src/style.css`: estilos originales y ajustes responsivos.
@@ -65,7 +69,7 @@ npm run test:jest
 
 ## Límites de la aplicación
 
-El carrito se guarda localmente en `localStorage`; no procesa pagos ni pedidos. El formulario valida datos y muestra confirmación local, pero no envía un correo real. No se consume una API externa ni se necesita configurar CORS.
+El carrito guarda las cantidades en `localStorage` y toma los precios del catálogo actualizado. El formulario de contacto guarda los mensajes en SQLite. Para el panel de productos, inicia sesión con una cuenta que tenga el rol `ADMIN`.
 
 ## Entrega
 

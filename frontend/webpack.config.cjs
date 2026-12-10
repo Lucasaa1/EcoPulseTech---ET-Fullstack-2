@@ -35,6 +35,10 @@ module.exports = (_, argv) => ({
   devServer: {
     static: { directory: path.join(__dirname, 'public') },
     historyApiFallback: true,
+    proxy: [{
+      context: ['/api'],
+      target: process.env.ECOPULSE_API_TARGET || 'http://127.0.0.1:8080'
+    }],
     hot: true,
     port: 3000,
     open: true,

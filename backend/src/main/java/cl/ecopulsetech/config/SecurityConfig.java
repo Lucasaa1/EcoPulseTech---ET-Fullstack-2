@@ -38,7 +38,7 @@ public class SecurityConfig {
                         .dispatcherTypeMatchers(DispatcherType.ERROR).permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/auth/csrf", "/api/productos", "/api/productos/{id}").permitAll()
                         .requestMatchers(HttpMethod.HEAD, "/api/productos", "/api/productos/{id}").permitAll()
-                        .requestMatchers(HttpMethod.POST, "/api/auth/login").permitAll()
+                        .requestMatchers(HttpMethod.POST, "/api/auth/login", "/api/contacto").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/auth/me").authenticated()
                         .requestMatchers(HttpMethod.POST, "/api/productos").hasRole("ADMIN")
                         .requestMatchers(HttpMethod.PUT, "/api/productos/{id}").hasRole("ADMIN")
@@ -47,10 +47,16 @@ public class SecurityConfig {
                 .exceptionHandling(errors -> errors
                         .authenticationEntryPoint((request, response, cause) ->
                                 problema(json, response, HttpStatus.UNAUTHORIZED, "Debes iniciar sesión."))
-                        .accessDeniedHandler((request, response, cause) ->
-                                problema(json, response, HttpStatus.FORBIDDEN, cause instanceof CsrfException
+                        .accessDeniedHandler((request, response, cause) -> {
+                            boolean csrfInvalido = cause instanceof CsrfException;
+                            var problema = ProblemDetail.forStatusAndDetail(HttpStatus.FORBIDDEN, csrfInvalido
                                         ? "El token CSRF es obligatorio y debe pertenecer a esta sesión."
-                                        : "Tu usuario no tiene permiso para realizar esta operación.")))
+                                        : "Tu usuario no tiene permiso para realizar esta operación.");
+                            if (csrfInvalido) {
+                                problema.setProperty("codigo", "CSRF_INVALIDO");
+                            }
+                            escribirProblema(json, response, problema);
+                        }))
                 .formLogin(login -> login
                         .loginPage("/api/auth/login")
                         .loginProcessingUrl("/api/auth/login")
@@ -67,8 +73,13 @@ public class SecurityConfig {
 
     private static void problema(ObjectMapper json, HttpServletResponse response, HttpStatus estado, String detalle)
             throws IOException {
-        response.setStatus(estado.value());
+        escribirProblema(json, response, ProblemDetail.forStatusAndDetail(estado, detalle));
+    }
+
+    private static void escribirProblema(ObjectMapper json, HttpServletResponse response, ProblemDetail problema)
+            throws IOException {
+        response.setStatus(problema.getStatus());
         response.setContentType(MediaType.APPLICATION_PROBLEM_JSON_VALUE);
-        json.writeValue(response.getOutputStream(), ProblemDetail.forStatusAndDetail(estado, detalle));
+        json.writeValue(response.getOutputStream(), problema);
     }
 }
