@@ -7,6 +7,7 @@ import Form from 'react-bootstrap/Form';
 import Row from 'react-bootstrap/Row';
 import EstadoSesion from '../components/EstadoSesion.jsx';
 import { mensajeApi } from '../api/http.js';
+import { bytesUtf8 } from '../utils/tienda.js';
 
 export default function Login({ sesion }) {
   const { state } = useLocation();
@@ -23,6 +24,10 @@ export default function Login({ sesion }) {
     const password = campos.get('password');
     if (!username || !password) {
       setError('Ingresa tu usuario y contraseña.');
+      return;
+    }
+    if (bytesUtf8(password) > 72) {
+      setError('La contraseña admite hasta 72 bytes UTF-8.');
       return;
     }
     setError('');
@@ -54,7 +59,7 @@ export default function Login({ sesion }) {
               <Form.Group controlId="loginClave" className="mb-3">
                 <Form.Label>Contraseña</Form.Label>
                 <Form.Control type="password" name="password" autoComplete="current-password"
-                  placeholder="Tu contraseña" required />
+                  placeholder="Tu contraseña" maxLength={72} required />
               </Form.Group>
               <Button type="submit" variant="ecopulse">{pendiente ? 'Ingresando…' : 'Iniciar sesión'}</Button>
             </fieldset>

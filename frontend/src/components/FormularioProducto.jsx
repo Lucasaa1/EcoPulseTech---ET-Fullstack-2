@@ -3,6 +3,7 @@ import Alert from 'react-bootstrap/Alert';
 import Button from 'react-bootstrap/Button';
 import Form from 'react-bootstrap/Form';
 import Modal from 'react-bootstrap/Modal';
+import { validarImagen } from '../utils/tienda.js';
 
 const campos = [
   { nombre: 'nombre', etiqueta: 'Nombre', placeholder: 'Ej. Botella reutilizable', maximo: 120 },
@@ -25,6 +26,9 @@ export default function FormularioProducto({ producto, ocupado, error, erroresSe
     for (const { nombre, etiqueta, maximo } of campos) {
       if (!valores[nombre]) validacion[nombre] = 'Este campo es obligatorio.';
       else if (maximo && valores[nombre].length > maximo) validacion[nombre] = `${etiqueta} admite hasta ${maximo} caracteres.`;
+    }
+    if (!validacion.imagen && !validarImagen(valores.imagen)) {
+      validacion.imagen = 'Ingresa una ruta /images/ válida o una URL HTTP o HTTPS válida.';
     }
     const precio = Number(valores.precio);
     if (!validacion.precio && (!/^\d+$/.test(valores.precio) || precio <= 0 || precio > 2147483647)) {

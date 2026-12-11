@@ -76,3 +76,11 @@ test('explica el fallo si el servidor acepta el login pero el navegador no conse
   expect(sesionApi.consultarUsuario).toHaveBeenCalledTimes(2);
   expect(screen.getByRole('heading', { name: 'Iniciar sesión' })).toBeVisible();
 });
+
+
+test('rechaza una contraseña que supera 72 bytes UTF-8 antes de iniciar sesión', async () => {
+  const { user } = abrirAplicacion('/login');
+  await ingresar(user, 'admin', 'á'.repeat(37));
+  expect(await screen.findByRole('alert')).toHaveTextContent('La contraseña admite hasta 72 bytes UTF-8.');
+  expect(sesionApi.iniciarSesion).not.toHaveBeenCalled();
+});

@@ -40,6 +40,7 @@ module.exports = (_, argv) => ({
       target: process.env.ECOPULSE_API_TARGET || 'http://127.0.0.1:8080'
     }],
     hot: true,
+    host: 'localhost',
     port: 3000,
     open: true,
     client: { overlay: true }
