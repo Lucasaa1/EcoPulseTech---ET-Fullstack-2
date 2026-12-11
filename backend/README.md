@@ -9,7 +9,7 @@ cd backend
 mvn spring-boot:run
 ```
 
-Spring Boot escucha en el puerto 8080 y crea `ecopulsetech.sqlite` en el directorio de ejecución. Al primer arranque carga los seis productos originales. Los reinicios conservan productos, usuarios y mensajes de contacto. La base local está excluida de Git.
+El perfil `demo` está activo por defecto y Spring Boot escucha en `127.0.0.1:8080` y crea `ecopulsetech.sqlite` en el directorio de ejecución. Al primer arranque carga los seis productos originales. Los reinicios conservan productos, usuarios y mensajes de contacto. La base local está excluida de Git.
 
 ## Cuentas de demostración
 
@@ -22,7 +22,9 @@ Al primer arranque, el backend crea automáticamente las siguientes cuentas:
 
 El administrador puede crear, consultar, actualizar y eliminar productos desde el panel de administración. El cliente puede iniciar sesión y acceder a las funcionalidades públicas de la tienda, sin permisos administrativos.
 
-Estas credenciales están destinadas exclusivamente a la demostración académica en un entorno local. No deben utilizarse en producción.
+Estas credenciales solo se inicializan en el perfil `demo`, limitado por defecto a la interfaz local. No expongas este entorno mediante túneles, proxies públicos ni cambios de dirección de escucha.
+
+Para desactivar la inicialización de demostración, inicia con `mvn spring-boot:run -Dspring-boot.run.profiles=nodemo` (en PowerShell, entre comillas el argumento `-Dspring-boot.run.profiles=nodemo`). Este perfil utiliza una base separada, `ecopulsetech-no-demo.sqlite`, y no crea usuarios automáticamente. No reutilices la base de demostración en otros entornos. El perfil sin demostración no constituye por sí solo una configuración lista para producción.
 
 Las contraseñas iniciales pueden personalizarse mediante las variables de entorno `ECOPULSE_DEMO_ADMIN_PASSWORD` y `ECOPULSE_DEMO_CLIENTE_PASSWORD`.
 
@@ -51,4 +53,6 @@ Conserva la cookie de sesión y envía el token CSRF en la cabecera indicada por
 
 Si accedes a la API desde el navegador en un origen distinto durante el desarrollo, incluye las credenciales y usa el mismo nombre de host para ambos proyectos, ya sea `localhost` o `127.0.0.1` con el frontend en el puerto 3000.
 
-Para servir el backend mediante HTTPS, configura `ECOPULSE_COOKIE_SECURE=true`.
+En un entorno HTTPS que no use el perfil de demostración, configura `ECOPULSE_COOKIE_SECURE=true`.
+
+Las solicitudes de creación y actualización de productos validan el formato de la imagen: ruta local bajo `/images/` con extensión de imagen admitida o URL absoluta HTTP/HTTPS sin credenciales.

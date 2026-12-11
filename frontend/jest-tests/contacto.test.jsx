@@ -1,6 +1,7 @@
 import { act, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import Contacto from '../src/pages/Contacto.jsx';
+import { validarContacto } from '../src/utils/tienda.js';
 import { enviarContacto } from '../src/api/contacto.js';
 
 jest.mock('../src/api/contacto.js', () => ({ enviarContacto: jest.fn() }));
@@ -86,4 +87,23 @@ test('asocia la validación 400 del servidor al campo y conserva el mensaje para
   expect(mensaje).toHaveAccessibleDescription(expect.stringContaining('El mensaje supera el límite.'));
   expect(mensaje).toHaveValue(datos.mensaje);
   expect(screen.getByRole('status')).toBeEmptyDOMElement();
+});
+
+// Casos de frontera equivalentes a las restricciones del DTO del backend.
+test.each([
+  ['nombre', 'a'.repeat(101), 'El nombre admite hasta 100 caracteres.'],
+  ['email', 'a'.repeat(91) + '@gmail.com', 'El correo admite hasta 100 caracteres.'],
+  ['motivo', 'otro', 'Seleccione un motivo de contacto válido.'],
+  ['mensaje', 'a'.repeat(501), 'El mensaje admite hasta 500 caracteres.']
+])('rechaza valores fuera de las restricciones de %s', (campo, valor, esperado) => {
+  expect(validarContacto({ ...datos, [campo]: valor })[campo]).toBe(esperado);
+});
+
+test('acepta los límites exactos y los motivos válidos', () => {
+  for (const motivo of ['consulta', 'producto', 'pedido']) {
+    expect(validarContacto({
+      nombre: 'a'.repeat(100), email: 'a'.repeat(90) + '@gmail.com',
+      motivo, mensaje: 'a'.repeat(500)
+    })).toEqual({});
+  }
 });

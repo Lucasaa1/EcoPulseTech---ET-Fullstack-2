@@ -131,3 +131,15 @@ test('una consulta de sesión iniciada por un 403 no recupera el acceso después
   expect(screen.getByRole('link', { name: 'Iniciar sesión' })).toBeVisible();
   expect(screen.queryByRole('link', { name: 'Administración' })).not.toBeInTheDocument();
 });
+
+
+test('rechaza una ruta de imagen inválida antes de invocar la API', async () => {
+  const { user } = await abrirPanel();
+  const dialogo = await abrirEditor(user);
+  await completarProducto(user, dialogo, { ...nuevo, imagen: 'imagen incorrecta' });
+  await user.click(dialogo.getByRole('button', { name: 'Guardar producto' }));
+  expect(dialogo.getByLabelText('Ruta o URL de imagen')).toHaveAccessibleDescription(
+    'Ingresa una ruta /images/ válida o una URL HTTP o HTTPS válida.'
+  );
+  expect(productosApi.guardarProducto).not.toHaveBeenCalled();
+});
