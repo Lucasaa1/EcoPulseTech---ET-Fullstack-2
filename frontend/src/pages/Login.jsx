@@ -28,7 +28,8 @@ export default function Login({ sesion }) {
     setError('');
     setPendiente(true);
     try {
-      await sesion.entrar(username, password);
+      const usuario = await sesion.entrar(username, password);
+      if (!usuario) setError('No se pudo mantener la sesión. Comprueba que el navegador acepte las cookies del sitio.');
     } catch (fallo) {
       setError(mensajeApi(fallo));
     } finally {

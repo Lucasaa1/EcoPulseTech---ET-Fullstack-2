@@ -1,13 +1,14 @@
 {
   "name": "ecopulse-tech-ev2",
   "private": true,
-  "version": "2.0.0",
+  "version": "4.0.0",
   "type": "module",
   "scripts": {
     "start": "webpack serve --mode development",
     "build": "webpack --mode production",
-    "test": "karma start karma.conf.cjs --single-run",
-    "test:jest": "jest --config jest.config.cjs --runInBand"
+    "test": "jest --config jest.config.cjs --runInBand",
+    "test:karma": "karma start karma.conf.cjs --single-run",
+    "test:jest": "npm test"
   },
   "dependencies": {
     "axios": "1.22.0",
@@ -15,7 +16,7 @@
     "react": "18.3.1",
     "react-bootstrap": "2.10.10",
     "react-dom": "18.3.1",
-    "react-router-dom": "6.28.0"
+    "react-router-dom": "6.30.6"
   },
   "devDependencies": {
     "@babel/core": "7.26.0",
