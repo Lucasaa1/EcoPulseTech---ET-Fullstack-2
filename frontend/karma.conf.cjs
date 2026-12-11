@@ -31,7 +31,7 @@ module.exports = function(config) {
       dir: path.join(__dirname, 'coverage'),
       reporters: [{ type: 'html', subdir: 'html' }, { type: 'text-summary' }, { type: 'lcovonly', subdir: '.', file: 'lcov.info' }]
     },
-    browsers: ['Chrome'],
+    browsers: ['ChromeHeadless'],
     customLaunchers: {
       ChromeHeadlessNoSandbox: { base: 'ChromeHeadless', flags: ['--no-sandbox', '--disable-dev-shm-usage'] }
     },

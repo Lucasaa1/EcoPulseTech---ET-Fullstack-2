@@ -1,6 +1,41 @@
-# EcoPulse Tech · Backend V3
+# EcoPulse Tech · Backend V4
 
-Ejecuta `mvn spring-boot:run` desde `backend/` con Java 17. Spring Boot abre el puerto 8080 y crea `ecopulsetech.sqlite` en el directorio de ejecución. Para crear las cuentas de demostración, define localmente `ECOPULSE_DEMO_ADMIN_PASSWORD` para `admin` y `ECOPULSE_DEMO_CLIENTE_PASSWORD` para `cliente` antes del arranque. Cada variable habilita su cuenta si todavía no existe. El backend guarda los hashes BCrypt y conserva las cuentas existentes.
+## Ejecución local
+
+Instala JDK 17 y Maven. Desde la raíz del proyecto, ejecuta:
+
+```powershell
+cd backend
+mvn spring-boot:run
+```
+
+Spring Boot escucha en el puerto 8080 y crea `ecopulsetech.sqlite` en el directorio de ejecución. Al primer arranque carga los seis productos originales. Los reinicios conservan productos, usuarios y mensajes de contacto. La base local está excluida de Git.
+
+## Cuentas de demostración
+
+Al primer arranque, el backend crea automáticamente las siguientes cuentas:
+
+| Usuario | Contraseña | Rol |
+| --- | --- | --- |
+| admin | admin | ADMIN |
+| cliente | cliente | CLIENTE |
+
+El administrador puede crear, consultar, actualizar y eliminar productos desde el panel de administración. El cliente puede iniciar sesión y acceder a las funcionalidades públicas de la tienda, sin permisos administrativos.
+
+Estas credenciales están destinadas exclusivamente a la demostración académica en un entorno local. No deben utilizarse en producción.
+
+Las contraseñas iniciales pueden personalizarse mediante las variables de entorno `ECOPULSE_DEMO_ADMIN_PASSWORD` y `ECOPULSE_DEMO_CLIENTE_PASSWORD`.
+
+El backend almacena las contraseñas mediante hashes BCrypt y conserva los usuarios existentes al reiniciar. El catálogo y el formulario de contacto están disponibles sin iniciar sesión.
+
+## Compilación y empaquetado
+
+```powershell
+mvn clean package
+java -jar target/ecopulsetech-backend-4.0.0.jar
+```
+
+## API
 
 | Solicitud | Resultado |
 | --- | --- |
@@ -12,4 +47,8 @@ Ejecuta `mvn spring-boot:run` desde `backend/` con Java 17. Spring Boot abre el 
 | `POST /api/productos`, `PUT /api/productos/{id}` y `DELETE /api/productos/{id}` | Escritura para `ADMIN`. |
 | `POST /api/contacto` | Recibe `nombre`, `email`, `motivo` y `mensaje` en JSON. Guarda el mensaje en SQLite y devuelve 201 o 400. |
 
-Conserva la cookie de sesión y envía el token en la cabecera indicada por `headerName` para las solicitudes de escritura. Solicita un token nuevo después de iniciar o cerrar sesión. Un token ausente o inválido devuelve 403. En el navegador, incluye las credenciales y usa el mismo nombre de host para ambos proyectos, ya sea `localhost` o `127.0.0.1`. Para servir el backend mediante HTTPS, configura `ECOPULSE_COOKIE_SECURE=true`.
+Conserva la cookie de sesión y envía el token CSRF en la cabecera indicada por `headerName` para las solicitudes de escritura. Solicita un token nuevo después de iniciar o cerrar sesión. Un token ausente o inválido devuelve 403.
+
+Si accedes a la API desde el navegador en un origen distinto durante el desarrollo, incluye las credenciales y usa el mismo nombre de host para ambos proyectos, ya sea `localhost` o `127.0.0.1` con el frontend en el puerto 3000.
+
+Para servir el backend mediante HTTPS, configura `ECOPULSE_COOKIE_SECURE=true`.

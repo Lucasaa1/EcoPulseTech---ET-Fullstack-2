@@ -16,7 +16,7 @@ public class UsuariosDemostracion implements ApplicationRunner {
     @Override
     public void run(ApplicationArguments args) {
         servicio.inicializarDemostracion(
-                entorno.getProperty("ECOPULSE_DEMO_ADMIN_PASSWORD"),
-                entorno.getProperty("ECOPULSE_DEMO_CLIENTE_PASSWORD"));
+                entorno.getProperty("ECOPULSE_DEMO_ADMIN_PASSWORD", "admin"),
+                entorno.getProperty("ECOPULSE_DEMO_CLIENTE_PASSWORD", "cliente"));
     }
 }

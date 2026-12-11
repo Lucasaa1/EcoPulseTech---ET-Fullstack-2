@@ -48,14 +48,14 @@ export default function Contacto() {
       <fieldset disabled={enviando}>
         <Form.Group controlId="nombre">
           <Form.Label>Nombre completo:</Form.Label>
-          <Form.Control name="nombre" autoComplete="name" maxLength="100" placeholder="Ej: Juan Pérez" value={datos.nombre}
+          <Form.Control name="nombre" autoComplete="name" maxLength="100" placeholder="Ej: Juan Pérez" value={datos.nombre} required
             isInvalid={Boolean(errores.nombre)} aria-invalid={Boolean(errores.nombre)}
             aria-describedby="errorNombre" onChange={e => cambiar('nombre', e.target.value)} />
           <Form.Control.Feedback type="invalid" as="span" id="errorNombre" className="error">{errores.nombre}</Form.Control.Feedback>
         </Form.Group>
         <Form.Group controlId="email">
           <Form.Label>Correo electrónico:</Form.Label>
-          <Form.Control type="email" name="email" autoComplete="email" maxLength="100" placeholder="Ej: nombre@duoc.cl" value={datos.email}
+          <Form.Control type="email" name="email" autoComplete="email" maxLength="100" placeholder="Ej: nombre@duoc.cl" value={datos.email} required
             isInvalid={Boolean(errores.email)} aria-invalid={Boolean(errores.email)}
             aria-describedby="errorEmail dominiosPermitidos" onChange={e => cambiar('email', e.target.value)} />
           <Form.Control.Feedback type="invalid" as="span" id="errorEmail" className="error">{errores.email}</Form.Control.Feedback>
@@ -63,7 +63,7 @@ export default function Contacto() {
         </Form.Group>
         <Form.Group controlId="motivo">
           <Form.Label>Motivo de contacto:</Form.Label>
-          <Form.Select name="motivo" value={datos.motivo} isInvalid={Boolean(errores.motivo)}
+          <Form.Select name="motivo" value={datos.motivo} isInvalid={Boolean(errores.motivo)} required
             aria-invalid={Boolean(errores.motivo)} aria-describedby="errorMotivo" onChange={e => cambiar('motivo', e.target.value)}>
             <option value="">Seleccione una opción</option><option value="consulta">Consulta general</option>
             <option value="producto">Consulta por un producto</option><option value="pedido">Problema con un pedido</option>
@@ -73,7 +73,7 @@ export default function Contacto() {
         <Form.Group controlId="mensaje">
           <Form.Label>Comentario o mensaje:</Form.Label>
           <Form.Control as="textarea" name="mensaje" maxLength="500" rows="6" placeholder="Escriba aquí su mensaje"
-            value={datos.mensaje} isInvalid={Boolean(errores.mensaje)} aria-invalid={Boolean(errores.mensaje)}
+            value={datos.mensaje} isInvalid={Boolean(errores.mensaje)} aria-invalid={Boolean(errores.mensaje)} required
             aria-describedby="errorMensaje limiteMensaje" onChange={e => cambiar('mensaje', e.target.value)} />
           <Form.Control.Feedback type="invalid" as="span" id="errorMensaje" className="error">{errores.mensaje}</Form.Control.Feedback>
           <Form.Text id="limiteMensaje"><span id="contadorMensaje">{datos.mensaje.length}</span>/500 caracteres</Form.Text>
